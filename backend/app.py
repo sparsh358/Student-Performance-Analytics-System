@@ -1,12 +1,12 @@
-from flask import Flask, jsonify
-from data_access import (
-    get_department_avg_marks,
-    get_student_semester_performance
+from visualizations.dept_charts import plot_department_performance
+from backend.data_access import (
+    get_department_avg_marks
 )
-from utils import validate_student_id, dataframe_to_json, error_response
 
-from flask import Flask, jsonify
-from data_access import (
+from backend.utils import validate_student_id, dataframe_to_json, error_response
+from flask import Flask, jsonify, send_file
+import io
+from backend.data_access import (
     get_department_avg_marks,
     get_semester_performance,
     get_attendance_vs_marks,
@@ -92,6 +92,16 @@ def student_attendance_vs_marks(student_id):
       
     df = get_student_attendance_vs_marks(student_id)
     return jsonify(df.to_dict(orient="records"))
+
+@app.route("/charts/department-performance")
+def department_chart():
+    plt = plot_department_performance()
+    img = io.BytesIO()
+    plt.savefig(img, format="png")
+    img.seek(0)
+    plt.close()
+    return send_file(img, mimetype="image/png")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
