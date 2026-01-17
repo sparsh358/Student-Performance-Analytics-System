@@ -25,7 +25,7 @@ def department_performance():
     df = get_department_avg_marks()
     return jsonify(df.to_dict(orient="records"))
 
-@app.route("/semester performance")
+@app.route("/semester-performance")
 def semester_performance():
     df = get_semester_performance()
     return jsonify(df.to_dict(orient="records"))
