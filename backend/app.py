@@ -1,11 +1,16 @@
-from visualizations.dept_charts import plot_department_performance
-from backend.data_access import (
-    get_department_avg_marks
-)
+from visualizations.dept_charts import plot_department_avg_marks_dotplot
+import matplotlib.pyplot as plt
+
+from visualizations.sem_charts import plot_semester_performance_trend
+
+from visualizations.sem_charts import plot_cumulative_attendance_vs_marks
+
+from visualizations.subject_charts import plot_subject_difficulty_filtered
 
 from backend.utils import validate_student_id, dataframe_to_json, error_response
 from flask import Flask, jsonify, send_file
 import io
+from flask import request 
 from backend.data_access import (
     get_department_avg_marks,
     get_semester_performance,
@@ -93,13 +98,49 @@ def student_attendance_vs_marks(student_id):
     df = get_student_attendance_vs_marks(student_id)
     return jsonify(df.to_dict(orient="records"))
 
-@app.route("/charts/department-performance")
-def department_chart():
-    plt = plot_department_performance()
+
+# ROUTES FOR THE CHARTS 
+@app.route("/charts/department-avg-dotplot")
+def department_avg_dotplot():
+    fig = plot_department_avg_marks_dotplot()
     img = io.BytesIO()
-    plt.savefig(img, format="png")
+    fig.savefig(img, format="png", bbox_inches="tight")
     img.seek(0)
-    plt.close()
+    plt.close(fig)
+    return send_file(img, mimetype="image/png")
+
+@app.route("/charts/semester-performance")
+def semester_performance_chart():
+    fig = plot_semester_performance_trend()
+    img = io.BytesIO()
+    fig.savefig(img, format="png", bbox_inches="tight")
+    img.seek(0)
+    plt.close(fig)
+    return send_file(img, mimetype="image/png")
+
+@app.route("/charts/attendance-vs-marks")
+def attendance_vs_marks_chart():
+    fig = plot_cumulative_attendance_vs_marks()
+    img = io.BytesIO()
+    fig.savefig(img, format="png", bbox_inches="tight")
+    img.seek(0)
+    plt.close(fig)
+    return send_file(img, mimetype="image/png")
+
+@app.route("/charts/subjects")
+def subject_difficulty_filtered_chart():
+    mode = request.args.get("mode", "all")     # hard / easy / all
+    limit = request.args.get("limit")
+
+    limit = int(limit) if limit else None
+
+    fig = plot_subject_difficulty_filtered(mode=mode, limit=limit)
+
+    img = io.BytesIO()
+    fig.savefig(img, format="png", bbox_inches="tight")
+    img.seek(0)
+    plt.close(fig)
+
     return send_file(img, mimetype="image/png")
 
 
