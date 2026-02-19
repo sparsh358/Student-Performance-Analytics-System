@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Analysis - Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">📊 Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/select-student">Dashboard</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Combined Analysis</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>🏢 Branch-wise Performance Analysis</h1>
+                <p class="student-info">Comprehensive analysis across all branches and departments</p>
+            </div>
+
+            <!-- SUMMARY SECTION -->
+            <div class="card-row">
+                <div class="card">
+                    <h3>📊 Overall Structure</h3>
+                    <p>Multi-Branch</p>
+                </div>
+
+                <div class="card secondary">
+                    <h3>👥 Analysis Type</h3>
+                    <p>Comparative</p>
+                </div>
+
+                <div class="card accent">
+                    <h3>📈 Focus</h3>
+                    <p>Performance</p>
+                </div>
+            </div>
+
+            <!-- CHARTS SECTION -->
+            <div class="charts-section">
+                <h2>📊 Performance Insights</h2>
+
+                <div class="chart">
+                    <h4>🏢 Department-wise Average Marks (Dot Plot)</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Shows the average marks for each branch/department across all students
+                    </p>
+                    <img src="/charts/branch-department-analysis" alt="Department Analysis">
+                </div>
+
+                <div class="chart">
+                    <h4>📈 Semester-wise Performance Trend</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Tracks how performance varies across different semesters
+                    </p>
+                    <img src="/charts/semester-performance" alt="Semester Performance">
+                </div>
+
+                <div class="chart">
+                    <h4>📍 Overall Attendance vs Marks Correlation</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Analyzes the relationship between attendance and academic performance
+                    </p>
+                    <img src="/charts/attendance-vs-marks" alt="Attendance vs Marks">
+                </div>
+
+                <div class="chart">
+                    <h4>🎯 Subject Difficulty Analysis</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Identifies easy and difficult subjects across all departments
+                    </p>
+                    <img src="/charts/subjects?mode=all" alt="Subject Difficulty">
+                </div>
+
+                <div class="chart">
+                    <h4>✅ Overall Pass vs Fail Statistics</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Comprehensive pass/fail analysis across the institution
+                    </p>
+                    <img src="/charts/pass-fail-stats-visual" alt="Pass Fail Stats">
+                </div>
+            </div>
+
+            <!-- ANALYSIS 1: DEPARTMENT PERFORMANCE -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>1️⃣ WHICH DEPARTMENTS ARE DOING WELL?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Check which departments have high marks and which are struggling</p>
+
+                <div class="chart">
+                    <h4>🏢 Department-wise Average Marks</h4>
+                    <img src="/charts/branch-department-analysis" alt="Department Analysis">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">✅ If You See One Department At 75%+ (Good)</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li><strong>Example:</strong> CSE at 78%</li>
+                            <li><strong>What it means:</strong> Good teaching & good students</li>
+                            <li><strong>Action:</strong> Copy their methods to other departments</li>
+                            <li><strong>How:</strong> Interview CSE teachers, share techniques, train others</li>
+                            <li><strong>Goal:</strong> Get all departments to 75%+</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #fef3f2; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--danger-color); margin-bottom: 1rem;">❌ If You See One Department Below 60% (Failing)</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li><strong>Example:</strong> Civil at 55%</li>
+                            <li><strong>What it means:</strong> Major problem (bad teacher? hard subject?)</li>
+                            <li><strong>Emergency action:</strong></li>
+                            <li style="margin-left: 1rem;">→ Meet department head THIS WEEK</li>
+                            <li style="margin-left: 1rem;">→ Identify root cause</li>
+                            <li style="margin-left: 1rem;">→ Get consultant help if needed</li>
+                            <li><strong>Timeline:</strong> Improve within 3 months or make changes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: #fffbf0; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">⚠️ If Departments Are Close (e.g., 65-75%)</h4>
+                    <p style="color: var(--text-primary); margin-bottom: 1rem;">
+                        <strong>What to do:</strong> Focus on weakest one first
+                    </p>
+                    <ol style="color: var(--text-primary); padding-left: 2rem; line-height: 1.8;">
+                        <li>Identify lowest (e.g., Mech 65%)</li>
+                        <li>Get support from highest (e.g., CSE 78%)</li>
+                        <li>Implement best practices</li>
+                        <li>Re-measure in 2-3 months</li>
+                        <li>Celebrate when it reaches 75%</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 2: SEMESTER TRENDS -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>2️⃣ IS YOUR SCHOOL GETTING BETTER OR WORSE?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Check the trend over semesters - are marks improving, staying same, or declining?</p>
+
+                <div class="chart">
+                    <h4>📈 Semester-wise Performance Trend</h4>
+                    <img src="/charts/semester-performance" alt="Semester Performance">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="color: #22c55e; margin-bottom: 1rem;">✅ GOING UP</h4>
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">Your improvements are working!</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Continue doing what you're doing. Set higher targets.</p>
+                    </div>
+
+                    <div style="background: #fef3f2; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="color: var(--danger-color); margin-bottom: 1rem;">❌ GOING DOWN</h4>
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">Something broke!</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Investigate immediately. What changed between semesters?</p>
+                    </div>
+
+                    <div style="background: #fffbf0; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">➡️ FLAT (No Change)</h4>
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">You're stuck!</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Try something new. Change curriculum, get better teachers, add support.</p>
+                    </div>
+                </div>
+
+                <div style="background: #f9f5ff; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+                    <h4 style="color: #8b5cf6; margin-bottom: 1rem;">🔍 Quick Diagnosis Questions</h4>
+                    <ul style="color: var(--text-primary); padding-left: 2rem; line-height: 2;">
+                        <li><strong>Did marks drop between S2 and S3?</strong> → What happened? Teacher change? Harder subjects?</li>
+                        <li><strong>Is it dropping every semester?</strong> → Major problem. Get outside help.</li>
+                        <li><strong>Is one department dragging the average down?</strong> → Focus on fixing that department.</li>
+                        <li><strong>Did new students join?</strong> → Maybe they're less prepared. Add support.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 3: ATTENDANCE IMPACT -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>3️⃣ DOES YOUR ATTENDANCE POLICY ACTUALLY WORK?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Does attendance help marks? Or can students skip and still pass?</p>
+
+                <div class="chart">
+                    <h4>📍 Overall Attendance vs Marks Correlation</h4>
+                    <img src="/charts/attendance-vs-marks" alt="Attendance vs Marks">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: #22c55e; margin-bottom: 1rem;">✅ LINE GOES UP (Attendance Helps)</h4>
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 1rem;">Students who attend more → Get better marks</p>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li><strong>What it means:</strong> Your attendance policy is working!</li>
+                            <li><strong>Action:</strong> Enforce it strictly</li>
+                            <li style="margin-left: 1rem;">→ Punish truancy harshly</li>
+                            <li style="margin-left: 1rem;">→ Reward attendance</li>
+                            <li style="margin-left: 1rem;">→ Monitor monthly</li>
+                            <li><strong>Target:</strong> 90%+ attendance → 75%+ marks</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #fef3f2; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--danger-color); margin-bottom: 1rem;">❌ LINE IS FLAT (Attendance Doesn't Help)</h4>
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 1rem;">Attendance % doesn't affect marks</p>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li><strong>What it means:</strong> Attendance policy useless</li>
+                            <li><strong>Root cause:</strong> Some students study outside class</li>
+                            <li><strong>OR:</strong> Teaching quality is poor</li>
+                            <li><strong>Action:</strong> Review teaching methods</li>
+                            <li style="margin-left: 1rem;">→ Make classes more interactive</li>
+                            <li style="margin-left: 1rem;">→ Add practical activities</li>
+                            <li><strong>Timeline:</strong> 2 months to see improvement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 4: SUBJECT DIFFICULTY -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>4️⃣ WHICH SUBJECTS ARE TOO HARD? WHICH ARE TOO EASY?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Identify subjects causing failure and subjects where students aren't learning enough</p>
+
+                <div class="chart">
+                    <h4>🎯 Subject Difficulty Analysis</h4>
+                    <img src="/charts/subjects?mode=all" alt="Subject Difficulty">
+                </div>
+
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">🎯 How to Read This Chart</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 4px; border-left: 4px solid #22c55e;">
+                            <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">50-65%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Too Hard - students failing. Need help.</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 4px; border-left: 4px solid var(--accent-color);">
+                            <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">65-80%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Good difficulty - students learning</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 4px; border-left: 4px solid #f97316;">
+                            <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">80%+</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Easy - maybe too easy? Or good teaching?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fef3f2; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                    <h4 style="color: var(--danger-color); margin-bottom: 1rem;">❌ SUBJECTS BELOW 50% = EMERGENCY</h4>
+                    <p style="color: var(--text-primary); margin-bottom: 1rem;">
+                        <strong>Example: Database Systems 35%</strong>
+                    </p>
+                    <div style="background: white; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                        <p style="color: var(--text-primary); font-weight: bold; margin-bottom: 0.5rem;">IMMEDIATE ACTIONS:</p>
+                        <ol style="color: var(--text-primary); padding-left: 2rem; line-height: 1.8; margin: 0;">
+                            <li><strong>Week 1:</strong> Meet with Database teacher</li>
+                            <li><strong>Week 2:</strong> Review curriculum - is it too advanced?</li>
+                            <li><strong>Week 3-4:</strong> Add tutoring sessions</li>
+                            <li><strong>Week 5-8:</strong> Implement changes</li>
+                            <li><strong>Week 9:</strong> Re-test students</li>
+                            <li><strong>Target:</strong> Move from 35% → 50%+ within 3 months</li>
+                        </ol>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <strong>Root causes to investigate:</strong> Bad teacher? Hard topic? Students unprepared? Lack of resources?
+                    </p>
+                </div>
+
+                <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+                    <h4 style="color: #22c55e; margin-bottom: 1rem;">✅ SUBJECTS 65-80% = GOOD</h4>
+                    <p style="color: var(--text-primary); margin-bottom: 1rem;">
+                        <strong>Example: Java 65%</strong>
+                    </p>
+                    <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                        <li>Good difficulty level - students are learning</li>
+                        <li>Not too easy, not too hard</li>
+                        <li>Use this as a model for other subjects</li>
+                        <li>Document what's working</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 5: PASS/FAIL STATS -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>5️⃣ OVERALL SCHOOL HEALTH: WHAT % ARE PASSING?</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1rem;">Simple metric: How many students pass vs fail overall?</p>
+
+                <div class="chart">
+                    <h4>✅ Overall Pass vs Fail Statistics</h4>
+                    <img src="/charts/pass-fail-stats-visual" alt="Pass Fail Stats">
+                </div>
+
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">📊 Benchmark Standards</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 4px; text-align: center; border-top: 3px solid #22c55e;">
+                            <p style="color: #22c55e; font-weight: bold; font-size: 1.1rem;">85-95%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Excellent</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 4px; text-align: center; border-top: 3px solid var(--primary-color);">
+                            <p style="color: var(--primary-color); font-weight: bold; font-size: 1.1rem;">75-85%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Good (Target)</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 4px; text-align: center; border-top: 3px solid var(--accent-color);">
+                            <p style="color: var(--accent-color); font-weight: bold; font-size: 1.1rem;">60-75%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Concerning</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 4px; text-align: center; border-top: 3px solid var(--danger-color);">
+                            <p style="color: var(--danger-color); font-weight: bold; font-size: 1.1rem;"><60%</p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Emergency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: #22c55e; margin-bottom: 1rem;">✅ If Pass Rate is 75%+</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li>You're on target!</li>
+                            <li>Most students passing</li>
+                            <li>Continue current approach</li>
+                            <li>Aim to improve weaker students</li>
+                            <li>Target: Move from 75% → 85%</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #fef3f2; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--danger-color); margin-bottom: 1rem;">❌ If Pass Rate Below 60%</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li><strong>EMERGENCY:</strong> Too many students failing</li>
+                            <li>Major investigation needed</li>
+                            <li><strong>Questions:</strong></li>
+                            <li style="margin-left: 1rem;">→ Are students prepared?</li>
+                            <li style="margin-left: 1rem;">→ Is curriculum too hard?</li>
+                            <li style="margin-left: 1rem;">→ Are teachers qualified?</li>
+                            <li style="margin-left: 1rem;">→ Is testing too hard?</li>
+                            <li><strong>Fix:</strong> All of above within 3 months</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: #fffbf0; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
+                    <h4 style="color: var(--accent-color); margin-bottom: 1rem;">📈 If Pass Rate is 85-95% (Very High)</h4>
+                    <p style="color: var(--text-primary); margin-bottom: 0.5rem;">Good news: Almost everyone passing!</p>
+                    <p style="color: var(--text-primary); margin-bottom: 1rem;">But question: <strong>Are they really learning or is grading too easy?</strong></p>
+                    <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                        <li>Sit in classes - are students engaged?</li>
+                        <li>Review exam papers - are tests difficult enough?</li>
+                        <li>Check practical projects - are they meaningful?</li>
+                        <li>If learning is real: Great! Celebrate!</li>
+                        <li>If grading is easy: Tighten standards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FINAL ACTION PLAN -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>🎯 YOUR ACTION PLAN (Start Now!)</h2>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem;">
+                    <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 1rem;">📅 THIS WEEK</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Run these 5 analyses</li>
+                            <li>Note lowest performing department</li>
+                            <li>Schedule meeting with that dept head</li>
+                            <li>Check which subjects have <50%</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: #22c55e; margin-bottom: 1rem;">📅 THIS MONTH</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Implement support for weak dept</li>
+                            <li>Add tutoring for failing subjects</li>
+                            <li>Document best practices from CSE</li>
+                            <li>Start training other teachers</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #fffbf0; padding: 1.5rem; border-radius: 8px;">
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">📅 NEXT 3 MONTHS</h4>
+                        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Re-measure all 5 analyses</li>
+                            <li>Check if trends improving</li>
+                            <li>Adjust strategy if needed</li>
+                            <li>Set targets for 6 months ahead</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY TABLE -->
+            <div class="charts-section" style="margin-top: 3rem;">
+                <h2>📋 QUICK REFERENCE: What Each Chart Means</h2>
+
+                <div style="overflow-x: auto; margin-top: 1.5rem;">
+                    <table style="width: 100%; border-collapse: collapse; color: var(--text-primary);">
+                        <thead>
+                            <tr style="background: var(--light-bg);">
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--border-color);">📊 Chart</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--border-color);">✅ Good Sign</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--border-color);">❌ Bad Sign</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--border-color);">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 1rem; font-weight: bold;">Dept Marks</td>
+                                <td style="padding: 1rem;">All 70%+</td>
+                                <td style="padding: 1rem;">Some <60%</td>
+                                <td style="padding: 1rem;">Support weak depts</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 1rem; font-weight: bold;">Semester Trend</td>
+                                <td style="padding: 1rem;">Line UP ↑</td>
+                                <td style="padding: 1rem;">Line DOWN ↓</td>
+                                <td style="padding: 1rem;">Maintain OR investigate</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 1rem; font-weight: bold;">Attendance</td>
+                                <td style="padding: 1rem;">Line UP ↑</td>
+                                <td style="padding: 1rem;">Line FLAT →</td>
+                                <td style="padding: 1rem;">Enforce OR improve teaching</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 1rem; font-weight: bold;">Subject Difficulty</td>
+                                <td style="padding: 1rem;">All 50-80%</td>
+                                <td style="padding: 1rem;">Some <50%</td>
+                                <td style="padding: 1rem;">Emergency support for <50%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem; font-weight: bold;">Pass/Fail %</td>
+                                <td style="padding: 1rem;">75%+ pass</td>
+                                <td style="padding: 1rem;"><60% pass</td>
+                                <td style="padding: 1rem;">Investigate root cause</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1.5rem; background: var(--light-bg); border-radius: 8px;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    📊 <strong>Need Individual Student Analysis?</strong> 
+                    <a href="/select-student" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">Go to Student Dashboard →</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

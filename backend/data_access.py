@@ -49,7 +49,15 @@ def get_student_overall_summary(student_id):
     conn = get_connection()
     df = pd.read_sql(f"CALL sp_student_overall_summary({student_id})", conn)
     conn.close()
-    return df
+    if df.empty:
+        return {
+            'total_subjects': 0,
+            'overall_avg_marks': 0,
+            'avg_attendance': 0,
+            'passed_subjects': 0,
+            'failed_subjects': 0
+        }
+    return df.iloc[0].to_dict()
 
 
 def get_student_weak_subjects(student_id):

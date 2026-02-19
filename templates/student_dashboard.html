@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">📊 Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/select-student">Change Student</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Student #{{ student_id }}</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>� Your Performance Summary</h1>
+                <p class="student-info">See your marks, attendance, and what to improve</p>
+            </div>
+
+            <!-- ANALYSIS 1: OVERALL SUMMARY -->
+            <div class="charts-section" style="background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(16, 185, 129, 0.05)); border-left: 4px solid var(--primary-color);">
+                <h2>📋 Your Overall Summary</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Overall Average</p>
+                        <p style="font-size: 2.5em; color: var(--primary-color); font-weight: bold; margin: 0;">{{ "%.1f"|format(summary.overall_avg_marks) }}%</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">All subjects combined</p>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Attendance</p>
+                        <p style="font-size: 2.5em; color: var(--secondary-color); font-weight: bold; margin: 0;">{{ "%.0f"|format(summary.avg_attendance) }}%</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Classes attended</p>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Passed</p>
+                        <p style="font-size: 2.5em; color: var(--secondary-color); font-weight: bold; margin: 0;">{{ summary.passed_subjects }}</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Out of {{ summary.total_subjects }}</p>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Failed</p>
+                        <p style="font-size: 2.5em; color: var(--danger-color); font-weight: bold; margin: 0;">{{ summary.failed_subjects }}</p>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Need help on these</p>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; border-top: 3px solid var(--primary-color);">
+                    <h4 style="margin-bottom: 1rem;">💡 What This Means For You:</h4>
+                    <ul style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 1.2rem; line-height: 1.8;">
+                        {% if summary.overall_avg_marks >= 70 %}
+                            <li>✅ <strong>Your {{ "%.1f"|format(summary.overall_avg_marks) }}% is good!</strong> - Keep studying like this</li>
+                        {% elif summary.overall_avg_marks >= 50 %}
+                            <li>⚠️ <strong>Your {{ "%.1f"|format(summary.overall_avg_marks) }}% needs work</strong> - Can you improve?</li>
+                        {% else %}
+                            <li>❌ <strong>Your {{ "%.1f"|format(summary.overall_avg_marks) }}% is too low</strong> - Study more NOW</li>
+                        {% endif %}
+                        {% if summary.avg_attendance >= 75 %}
+                            <li>✅ <strong>{{ "%.0f"|format(summary.avg_attendance) }}% attendance is great!</strong> - Keep going to class</li>
+                        {% else %}
+                            <li>⚠️ <strong>Attend more classes</strong> - It directly helps your marks</li>
+                        {% endif %}
+                        <li>📊 You passed {{ summary.passed_subjects }} but failed {{ summary.failed_subjects }} - <strong>Fix the failed ones!</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 2: SEMESTER PROGRESSION -->
+            <div class="charts-section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(245, 158, 11, 0.05)); border-left: 4px solid var(--secondary-color);">
+                <h2>📈 Your Improvement or Decline?</h2>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--secondary-color);">
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                        <strong>This chart shows:</strong> Did your marks get better or worse? Line going UP = improving. Line going DOWN = struggling.
+                    </p>
+                </div>
+                
+                <img src="/charts/student/{{ student_id }}/semester-performance" alt="Semester Performance" style="width: 100%; border-radius: 8px;">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid var(--secondary-color);">
+                    <h4>What To Do:</h4>
+                    <ul style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 1.2rem;">
+                        <li><strong>📈 Going UP:</strong> Great! Whatever you're doing, keep doing it</li>
+                        <li><strong>📉 Going DOWN:</strong> STOP! Change how you study. Ask teacher for help</li>
+                        <li><strong>➡️ Staying SAME:</strong> Try to push higher next semester</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 3: WEAK SUBJECTS -->
+            {% if summary.failed_subjects > 0 %}
+            <div class="charts-section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(245, 158, 11, 0.05)); border-left: 4px solid var(--danger-color);">
+                <h2>🚨 Subjects Where You're Failing</h2>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--danger-color);">
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                        <strong>Below 50 = FAILING</strong><br>
+                        These are the subjects you're struggling with most. The shorter the bar = worse you're doing. These need IMMEDIATE action.
+                    </p>
+                </div>
+                
+                <img src="/charts/student/{{ student_id }}/weak-subjects" alt="Weak Subjects" style="width: 100%; border-radius: 8px;">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid var(--danger-color);">
+                    <h4>🚀 DO THIS NOW:</h4>
+                    <ol style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 1.5rem; line-height: 1.8;">
+                        <li><strong>Email your teacher</strong> - Say you're failing and need help</li>
+                        <li><strong>Join a study group</strong> - Find classmates doing better</li>
+                        <li><strong>Study 2 hours extra</strong> - Every week on these subjects</li>
+                        <li><strong>Target:</strong> Move from Below 50 → Above 50 next semester</li>
+                    </ol>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ANALYSIS 4: ATTENDANCE IMPACT -->
+            <div class="charts-section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(79, 70, 229, 0.05)); border-left: 4px solid var(--accent-color);">
+                <h2>📍 How Attendance Helps (Or Hurts) You</h2>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid var(--accent-color);">
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                        <strong>This shows:</strong> Do you get better marks when you go to more classes?<br>
+                        Line going UP = Attendance DOES help your marks<br>
+                        Line FLAT = You go to class but don't pay attention
+                    </p>
+                </div>
+                
+                <img src="/charts/student/{{ student_id }}/attendance-vs-marks" alt="Attendance vs Marks" style="width: 100%; border-radius: 8px;">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid var(--accent-color);">
+                    <h4>Action Plan:</h4>
+                    <ul style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 1.2rem;">
+                        <li><strong>✅ If line goes UP:</strong> Attend MORE classes - it directly helps!</li>
+                        <li><strong>⚠️ If line is FLAT:</strong> You go to class but need to PAY ATTENTION and take notes</li>
+                        <li><strong>🎯 Target:</strong> Get to 90%+ attendance AND pay attention = best marks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ANALYSIS 5: PASS/FAIL TREND -->
+            <div class="charts-section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(79, 70, 229, 0.05)); border-left: 4px solid #10b981;">
+                <h2>✅ Are You Passing More Subjects?</h2>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #10b981;">
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+                        <strong>This shows:</strong> Each semester - how many subjects passed (green) vs failed (red)?<br>
+                        You want GREEN bars to get bigger and RED bars to get smaller.
+                    </p>
+                </div>
+                
+                <img src="/charts/student/{{ student_id }}/pass-fail" alt="Pass Fail Trend" style="width: 100%; border-radius: 8px;">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #10b981;">
+                    <h4>What It Means:</h4>
+                    <ul style="color: var(--text-secondary); font-size: 0.95rem; padding-left: 1.2rem;">
+                        <li><strong>📈 More GREEN, Less RED:</strong> You're improving - keep going!</li>
+                        <li><strong>📉 More RED, Less GREEN:</strong> DANGER! You're getting worse - study harder</li>
+                        <li><strong>🎯 Your Goal:</strong> ALL GREEN = Pass EVERY subject next semester</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FINAL ACTION PLAN -->
+            <div class="charts-section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(16, 185, 129, 0.1));">
+                <h2>🚀 Your Action Plan - Do This Now</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border-top: 3px solid var(--danger-color);">
+                        <h4 style="color: var(--danger-color); margin-bottom: 1rem;">🔴 This Week</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1rem; line-height: 1.6;">
+                            <li>✔️ Email teachers of subjects you're failing</li>
+                            <li>✔️ Ask about tutoring or extra help</li>
+                            <li>✔️ Create a study schedule</li>
+                            <li>✔️ Attend ALL classes (no skipping)</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border-top: 3px solid var(--accent-color);">
+                        <h4 style="color: var(--accent-color); margin-bottom: 1rem;">🟡 This Month</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1rem; line-height: 1.6;">
+                            <li>✔️ Join study groups</li>
+                            <li>✔️ Start extra study hours</li>
+                            <li>✔️ Review weak subject notes</li>
+                            <li>✔️ Get test results to track progress</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; border-top: 3px solid var(--secondary-color);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">🟢 Next Semester</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.9rem; padding-left: 1rem; line-height: 1.6;">
+                            <li>✔️ Apply everything you learned</li>
+                            <li>✔️ Keep 90%+ attendance</li>
+                            <li>✔️ Pass ALL subjects</li>
+                            <li>✔️ Improve your overall average</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

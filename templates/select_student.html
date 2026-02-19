@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Student - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">📊 Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/select-student">Dashboard</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="select-student-container">
+        <div class="select-student-box">
+            <h2>🎓 Enter Your Student ID</h2>
+            
+            {% if error %}
+                <div class="error-message">
+                    ⚠️ {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="/go-to-dashboard" method="post" class="student-form">
+                <input
+                    type="number"
+                    name="student_id"
+                    placeholder="Enter your Student ID"
+                    required
+                    min="1"
+                    autofocus
+                >
+                <button type="submit">
+                    📊 View My Dashboard
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <p>Don't know your Student ID? Contact your academic advisor</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

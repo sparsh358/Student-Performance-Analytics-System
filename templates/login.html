@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Performance Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>📊 Analytics</h1>
+                <p>Student Performance Dashboard</p>
+            </div>
+
+            {% if error %}
+                <div class="error-message">
+                    ⚠️ {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/login" class="student-form">
+                <div class="form-group">
+                    <label for="student_id">Student ID</label>
+                    <input 
+                        type="number" 
+                        id="student_id"
+                        name="student_id" 
+                        placeholder="Enter your Student ID"
+                        required
+                        min="1"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password"
+                        name="password" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <p>Default password: <strong>password</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
