@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Academic Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Academic Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/select-student">Change Student</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Student #{{ student_id }}</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="dashboard-header">
+                <span class="hero-eyebrow">Student Intelligence</span>
+                <h1>Your academic profile, redesigned.</h1>
+                <p class="student-info">A darker, cleaner dashboard with text-first insight blocks and upgraded chart framing.</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Overall Average</div>
+                    <div class="metric-value {% if summary.overall_avg_marks >= 70 %}good{% elif summary.overall_avg_marks >= 50 %}warn{% else %}bad{% endif %}">
+                        {{ "%.1f"|format(summary.overall_avg_marks) }}%
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Attendance</div>
+                    <div class="metric-value {% if summary.avg_attendance >= 75 %}good{% else %}warn{% endif %}">
+                        {{ "%.0f"|format(summary.avg_attendance) }}%
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Passed Subjects</div>
+                    <div class="metric-value good">{{ summary.passed_subjects }}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Failed Subjects</div>
+                    <div class="metric-value {% if summary.failed_subjects > 0 %}bad{% else %}good{% endif %}">
+                        {{ summary.failed_subjects }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section" style="margin-top: 2rem;">
+                <div class="section-title">
+                    <div>
+                        <span class="kicker">Overview</span>
+                        <h2>What the numbers say right now</h2>
+                    </div>
+                    <p>Quick reading before you dive into charts.</p>
+                </div>
+                <div class="insight-list">
+                    <div class="insight-item">
+                        <strong>Performance:</strong>
+                        {% if summary.overall_avg_marks >= 70 %}
+                            You are in a strong range. The goal is consistency and pushing top subjects even higher.
+                        {% elif summary.overall_avg_marks >= 50 %}
+                            You are stable but still have room to improve. Focus on raising weaker papers without losing momentum elsewhere.
+                        {% else %}
+                            Your average is under pressure. You need immediate attention on study routine, support, and follow-up.
+                        {% endif %}
+                    </div>
+                    <div class="insight-item">
+                        <strong>Attendance:</strong>
+                        {% if summary.avg_attendance >= 75 %}
+                            Your attendance supports the rest of your profile. Keep that discipline intact.
+                        {% else %}
+                            Attendance is a visible risk. Improving it is one of the fastest ways to support marks.
+                        {% endif %}
+                    </div>
+                    <div class="insight-item">
+                        <strong>Pass / Fail mix:</strong>
+                        You have passed {{ summary.passed_subjects }} subjects and failed {{ summary.failed_subjects }}. The priority is reducing the fail count to zero.
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-grid" style="margin-top: 2rem;">
+                <div class="charts-section">
+                    <span class="kicker">Trend</span>
+                    <h2>Semester progression</h2>
+                    <p>Use this to see whether your academic trajectory is rising, flat, or slipping.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>If the curve climbs:</strong> preserve the routines that are already working.</div>
+                        <div class="action-item"><strong>If it stalls:</strong> increase deliberate practice and revision depth.</div>
+                        <div class="action-item"><strong>If it drops:</strong> intervene early with teacher guidance and subject-specific study plans.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/student/{{ student_id }}/semester-performance" alt="Semester performance chart">
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <span class="kicker">Consistency</span>
+                    <h2>Attendance vs marks</h2>
+                    <p>This chart reveals whether stronger attendance is translating into stronger marks.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>Upward pattern:</strong> your class presence is paying off.</div>
+                        <div class="action-item"><strong>Flat pattern:</strong> attend with better note-taking and active focus.</div>
+                        <div class="action-item"><strong>Goal:</strong> high attendance plus better engagement.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/student/{{ student_id }}/attendance-vs-marks" alt="Attendance versus marks chart">
+                    </div>
+                </div>
+            </div>
+
+            {% if summary.failed_subjects > 0 %}
+            <div class="charts-section" style="margin-top: 2rem;">
+                <div class="section-title">
+                    <div>
+                        <span class="kicker">Recovery Zone</span>
+                        <h2>Weak subjects that need intervention</h2>
+                    </div>
+                    <p>These are the subjects where marks are below the safety line.</p>
+                </div>
+                <div class="action-list">
+                    <div class="action-item"><strong>Immediate move:</strong> ask for guidance on the exact topics you are losing marks in.</div>
+                    <div class="action-item"><strong>Weekly move:</strong> dedicate focused hours only to these low-scoring subjects.</div>
+                    <div class="action-item"><strong>Target:</strong> move every weak subject above the pass threshold next cycle.</div>
+                </div>
+                <div class="chart-panel">
+                    <img src="/charts/student/{{ student_id }}/weak-subjects" alt="Weak subjects chart">
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="charts-section" style="margin-top: 2rem;">
+                <div class="section-title">
+                    <div>
+                        <span class="kicker">Outcome Balance</span>
+                        <h2>Pass vs fail profile</h2>
+                    </div>
+                    <p>Read this as your ability to convert semesters into passing outcomes.</p>
+                </div>
+                <div class="action-list">
+                    <div class="action-item"><strong>More green than red:</strong> your academic direction is improving.</div>
+                    <div class="action-item"><strong>Red staying visible:</strong> you need a repeatable rescue strategy for weak subjects.</div>
+                    <div class="action-item"><strong>Best target:</strong> build toward an all-pass semester.</div>
+                </div>
+                <div class="chart-panel">
+                    <img src="/charts/student/{{ student_id }}/pass-fail" alt="Pass fail chart">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

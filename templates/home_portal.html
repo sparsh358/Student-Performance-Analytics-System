@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Academic Analytics Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Academic Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                {% if role == "teacher" %}
+                    <li><a href="/teacher/add-student">Add Student Data</a></li>
+                    <li><a href="/branch-analysis">Branch Analysis</a></li>
+                {% else %}
+                    <li><a href="/select-student">Student Dashboard</a></li>
+                    <li><a href="/branch-analysis">Branch Analysis</a></li>
+                {% endif %}
+            </ul>
+            <div class="user-info">
+                <span class="user-name">
+                    {% if role == "teacher" %}
+                        Teacher Login
+                    {% else %}
+                        Student #{{ current_student_id }}
+                    {% endif %}
+                </span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <div class="hero-card">
+                <span class="hero-eyebrow">Premium Academic Intelligence</span>
+                {% if role == "teacher" %}
+                    <h1>Lead performance with a sharper teacher workspace.</h1>
+                    <p>
+                        Review institution-wide signals, add new students, and keep performance records current from a single black-theme analytics console.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="/teacher/add-student" class="btn btn-primary">Add Student Data</a>
+                        <a href="/branch-analysis" class="btn btn-secondary">Open Branch Analysis</a>
+                    </div>
+                {% else %}
+                    <h1>Track your academic story with clarity and style.</h1>
+                    <p>
+                        Explore your grades, attendance, weak subjects, and semester trend in a more polished student dashboard.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="/select-student" class="btn btn-primary">Open Student Dashboard</a>
+                        <a href="/branch-analysis" class="btn btn-secondary">Open Branch Analysis</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <section>
+                <div class="section-title">
+                    <div>
+                        <span class="kicker">Portal Highlights</span>
+                        <h2>
+                    {% if role == "teacher" %}Teacher Features{% else %}Student Features{% endif %}
+                        </h2>
+                    </div>
+                    <p>Dark, calmer surfaces with higher contrast and cleaner navigation.</p>
+                </div>
+
+                <div class="feature-grid">
+                    {% if role == "teacher" %}
+                        <div class="card">
+                            <h3>Teacher Login</h3>
+                            <div class="card-value">Role Aware</div>
+                            <p class="card-copy">Role-based access keeps student and teacher workflows separate and clear.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Add Student Profiles</h3>
+                            <div class="card-value">Create</div>
+                            <p class="card-copy">Create new students directly from the teacher workspace.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Add Performance Data</h3>
+                            <div class="card-value">Manage</div>
+                            <p class="card-copy">Insert marks, attendance, and pass/fail information for a student record.</p>
+                        </div>
+                    {% else %}
+                        <div class="card">
+                            <h3>Performance Tracking</h3>
+                            <div class="card-value">Marks</div>
+                            <p class="card-copy">Monitor your marks and attendance across semesters.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Weak Subject Alerts</h3>
+                            <div class="card-value">Focus</div>
+                            <p class="card-copy">Find the subjects that need immediate attention.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Visual Insights</h3>
+                            <div class="card-value">Charts</div>
+                            <p class="card-copy">Understand trends quickly with charts and plain-language summaries.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

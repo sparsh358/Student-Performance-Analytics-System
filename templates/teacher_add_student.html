@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Data Entry - Academic Analytics Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Academic Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/teacher/add-student">Add Student Data</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Teacher Workspace</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="dashboard-header">
+                <span class="hero-eyebrow">Teacher Only</span>
+                <h1>Teacher Data Entry</h1>
+                <p class="student-info">A cleaner back-office workspace for adding student profiles and academic records.</p>
+            </div>
+
+            {% if error %}
+                <div class="error-message" style="margin-bottom: 1.5rem;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if message %}
+                <div class="success-message" style="margin-bottom: 1.5rem;">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <div class="card-row">
+                <div class="card">
+                    <h3>Teacher Access</h3>
+                    <p>Enabled</p>
+                </div>
+                <div class="card secondary">
+                    <h3>Student Profiles</h3>
+                    <p>Create</p>
+                </div>
+                <div class="card accent">
+                    <h3>Performance Rows</h3>
+                    <p>Add</p>
+                </div>
+            </div>
+
+            <div class="charts-section" style="margin-top: 2rem;">
+                <h2>Add a New Student</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    Create the student profile first. After that, you can add one or more performance records below.
+                </p>
+                <div class="info-strip">
+                    Suggested next student ID: <strong>{{ suggested_student_id }}</strong>
+                </div>
+
+                <form method="POST" class="student-form">
+                    <input type="hidden" name="form_type" value="student">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="student_id">Student ID</label>
+                            <input type="number" id="student_id" name="student_id" min="1" value="{{ suggested_student_id }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student_name">Student Name</label>
+                            <input type="text" id="student_name" name="student_name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department_id">Department</label>
+                            <select id="department_id" name="department_id" required>
+                                {% for department in departments %}
+                                    <option value="{{ department.department_id }}">
+                                        {{ department.department_name }} (ID {{ department.department_id }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admission_year">Admission Year</label>
+                            <input type="number" id="admission_year" name="admission_year" min="2000" max="2100" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Create Student Profile</button>
+                </form>
+            </div>
+
+            <div class="charts-section" style="margin-top: 2rem;">
+                <h2>Add a Performance Record</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                    Use this after the student profile exists. Each submission adds one fact row for one subject and semester.
+                </p>
+
+                <form method="POST" class="student-form">
+                    <input type="hidden" name="form_type" value="performance">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="record_student_id">Student ID</label>
+                            <input type="number" id="record_student_id" name="student_id" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject_id">Subject</label>
+                            <select id="subject_id" name="subject_id" required>
+                                {% for subject in subjects %}
+                                    <option value="{{ subject.subject_id }}">
+                                        {{ subject.subject_name }} (Dept {{ subject.department_id }}, Sem {{ subject.semester_number }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="semester_id">Semester</label>
+                            <select id="semester_id" name="semester_id" required>
+                                {% for semester in semesters %}
+                                    <option value="{{ semester.semester_id }}">
+                                        Semester {{ semester.semester_number }} ({{ semester.academic_year }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time_id">Exam Time</label>
+                            <select id="time_id" name="time_id" required>
+                                {% for time_entry in time_entries %}
+                                    <option value="{{ time_entry.time_id }}">
+                                        {{ time_entry.exam_date }} (ID {{ time_entry.time_id }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendance_percentage">Attendance Percentage</label>
+                            <input type="number" id="attendance_percentage" name="attendance_percentage" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marks">Marks</label>
+                            <input type="number" id="marks" name="marks" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Add Performance Record</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

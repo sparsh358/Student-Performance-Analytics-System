@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Analysis - Academic Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Academic Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                {% if role == "teacher" %}
+                    <li><a href="/teacher/add-student">Add Student Data</a></li>
+                {% else %}
+                    <li><a href="/select-student">Student Dashboard</a></li>
+                {% endif %}
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Institution View</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="dashboard-header">
+                <span class="hero-eyebrow">Institution Intelligence</span>
+                <h1>Institution-wide performance in a sharper visual language.</h1>
+                <p class="student-info">The charts now sit inside premium dark panels with clearer hierarchy and better contrast.</p>
+            </div>
+
+            <div class="card-row">
+                <div class="card">
+                    <h3>Coverage</h3>
+                    <div class="card-value">Departments</div>
+                    <p class="card-copy">Compare performance across academic groups.</p>
+                </div>
+                <div class="card">
+                    <h3>Signal</h3>
+                    <div class="card-value">Trends</div>
+                    <p class="card-copy">Track where momentum is improving or slipping.</p>
+                </div>
+                <div class="card">
+                    <h3>Action</h3>
+                    <div class="card-value">Intervene</div>
+                    <p class="card-copy">Use weak subjects and pass-rate charts to decide next steps.</p>
+                </div>
+            </div>
+
+            <div class="analysis-grid" style="margin-top: 2rem;">
+                <div class="charts-section">
+                    <span class="kicker">Departments</span>
+                    <h2>Average marks by department</h2>
+                    <p>Spot the strongest branch, then identify who needs support and why.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>High performer:</strong> document the practices that are working.</div>
+                        <div class="action-item"><strong>Low performer:</strong> review teaching, curriculum difficulty, and student support.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/branch-department-analysis" alt="Department average marks chart">
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <span class="kicker">Semesters</span>
+                    <h2>Semester performance trend</h2>
+                    <p>A quick reading of institutional momentum over time.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>Upward line:</strong> your systems are helping.</div>
+                        <div class="action-item"><strong>Downward line:</strong> investigate what changed between semesters.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/semester-performance" alt="Semester performance trend chart">
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <span class="kicker">Attendance</span>
+                    <h2>Attendance vs marks</h2>
+                    <p>Check whether attendance is functioning as a real lever for performance.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>Strong upward pattern:</strong> enforce attendance with confidence.</div>
+                        <div class="action-item"><strong>Weak pattern:</strong> improve classroom quality, not just attendance rules.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/attendance-vs-marks" alt="Attendance versus marks chart">
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <span class="kicker">Difficulty</span>
+                    <h2>Subject difficulty profile</h2>
+                    <p>Find the subjects that are too hard, too easy, or well-calibrated.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>Very low averages:</strong> urgent support and teaching review.</div>
+                        <div class="action-item"><strong>Healthy middle band:</strong> difficulty is likely appropriate.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/subjects?mode=all" alt="Subject difficulty chart">
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <span class="kicker">Health</span>
+                    <h2>Pass vs fail statistics</h2>
+                    <p>A fast reading of how healthy the institution is overall.</p>
+                    <div class="action-list">
+                        <div class="action-item"><strong>High pass rate:</strong> push quality without becoming complacent.</div>
+                        <div class="action-item"><strong>Low pass rate:</strong> prioritize intervention planning immediately.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <img src="/charts/pass-fail-stats-visual" alt="Pass fail statistics chart">
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section" style="margin-top: 2rem;">
+                <div class="section-title">
+                    <div>
+                        <span class="kicker">Quick Reading</span>
+                        <h2>How to interpret the full dashboard</h2>
+                    </div>
+                    <p>Use this as a practical lens while presenting the dashboard.</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Chart</th>
+                                <th>Good Sign</th>
+                                <th>Risk Sign</th>
+                                <th>Immediate Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Department marks</td>
+                                <td>Strong top performers and no extreme low branch</td>
+                                <td>One branch consistently far behind</td>
+                                <td>Target support at the weakest department</td>
+                            </tr>
+                            <tr>
+                                <td>Semester trend</td>
+                                <td>Average line rising</td>
+                                <td>Repeated downward slope</td>
+                                <td>Audit semester changes and interventions</td>
+                            </tr>
+                            <tr>
+                                <td>Attendance impact</td>
+                                <td>Attendance clearly lifts marks</td>
+                                <td>Little or no relationship</td>
+                                <td>Improve classroom value, not just enforcement</td>
+                            </tr>
+                            <tr>
+                                <td>Subject difficulty</td>
+                                <td>Most subjects in a healthy middle range</td>
+                                <td>Several very low average subjects</td>
+                                <td>Review teaching and student preparation</td>
+                            </tr>
+                            <tr>
+                                <td>Pass / fail</td>
+                                <td>Strong pass-rate stability</td>
+                                <td>Fail counts growing</td>
+                                <td>Deploy remediation plans and monitoring</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Student - Academic Analytics</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Academic Analytics</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/select-student">Student Dashboard</a></li>
+                <li><a href="/branch-analysis">Branch Analysis</a></li>
+            </ul>
+            <div class="user-info">
+                <span class="user-name">Student Access</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="select-student-container">
+        <div class="select-student-box">
+            <div class="page-intro">
+                <span class="hero-eyebrow">Student View</span>
+                <h1>Open a student dashboard</h1>
+                <p class="muted">Enter the student ID you want to explore and jump straight into the polished dashboard.</p>
+            </div>
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form action="/go-to-dashboard" method="post" class="student-form">
+                <div class="form-group">
+                    <label for="student_id">Student ID</label>
+                    <input
+                        type="number"
+                        id="student_id"
+                        name="student_id"
+                        placeholder="Enter student ID"
+                        min="1"
+                        required
+                        autofocus
+                    >
+                </div>
+                <button type="submit">Open Dashboard</button>
+            </form>
+
+            <div class="pill-row" style="margin-top: 1.25rem;">
+                <div class="pill">Premium black theme</div>
+                <div class="pill">Improved chart presentation</div>
+                <div class="pill">Text-first insights</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 from backend.data_access import get_subject_difficulty
+from visualizations.theme import ACCENT, SUBTEXT, apply_dark_theme, finish_figure
 
 
 def plot_subject_difficulty_filtered(mode="all", limit=None):
@@ -28,9 +29,9 @@ def plot_subject_difficulty_filtered(mode="all", limit=None):
     norm = mcolors.PowerNorm(gamma=0.5)
 
     # Green palette
-    colors = plt.cm.Greens(norm(difficulty_score))
+    colors = plt.cm.cividis(norm(difficulty_score))
 
-    fig, ax = plt.subplots(figsize=(9, max(6, 0.45 * len(df))))
+    fig, ax = plt.subplots(figsize=(10, max(6, 0.48 * len(df))))
 
     bars = ax.barh(
         df["subject_name"],
@@ -40,10 +41,8 @@ def plot_subject_difficulty_filtered(mode="all", limit=None):
 
     ax.set_xlabel("Average Marks")
     ax.set_ylabel("Subject")
-    ax.set_title(title)
-
     ax.invert_yaxis()
-    ax.grid(True, axis="x", linestyle="--", alpha=0.4)
+    apply_dark_theme(ax, title)
 
     # Value labels
     for bar in bars:
@@ -52,7 +51,8 @@ def plot_subject_difficulty_filtered(mode="all", limit=None):
             bar.get_y() + bar.get_height() / 2,
             f"{bar.get_width():.1f}",
             va="center",
-            fontsize=8
+            fontsize=8,
+            color=SUBTEXT
         )
 
-    return fig
+    return finish_figure(fig)

@@ -1,4 +1,4 @@
-# 🎨 Website Redesign & Login Implementation - Summary
+cd # 🎨 Website Redesign & Login Implementation - Summary
 
 ## ✅ Completed Enhancements
 

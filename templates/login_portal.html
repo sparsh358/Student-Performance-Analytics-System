@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Academic Analytics Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <span class="hero-eyebrow">Black Edition</span>
+                <h1>Academic Analytics Portal</h1>
+                <p>Choose your role and enter a calmer, cleaner analytics workspace.</p>
+            </div>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            {% if message %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/login" class="student-form">
+                <div class="form-group">
+                    <label for="role">I am logging in as</label>
+                    <select id="role" name="role" required onchange="updateLoginCopy()">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="login_id" id="login-id-label">Student ID</label>
+                    <input
+                        type="text"
+                        id="login_id"
+                        name="login_id"
+                        placeholder="Enter your Student ID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <div class="mini-note">
+                    <p><strong>Student demo login</strong></p>
+                    <p>Role: Student</p>
+                    <p>Student ID: any numeric ID</p>
+                    <p>Password: <strong>password</strong></p>
+                </div>
+                <div class="mini-note">
+                    <p><strong>Teacher demo login</strong></p>
+                    <p>Role: Teacher</p>
+                    <p>Username: <strong>teacher</strong></p>
+                    <p>Password: <strong>teacher123</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateLoginCopy() {
+            const role = document.getElementById("role").value;
+            const label = document.getElementById("login-id-label");
+            const input = document.getElementById("login_id");
+
+            if (role === "teacher") {
+                label.textContent = "Teacher Username";
+                input.placeholder = "Enter your teacher username";
+                input.value = "";
+            } else {
+                label.textContent = "Student ID";
+                input.placeholder = "Enter your Student ID";
+                input.value = "";
+            }
+        }
+
+        updateLoginCopy();
+    </script>
+</body>
+</html>
